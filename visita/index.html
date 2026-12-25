@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margen: antes y después</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f4ef;color:#1d1d1b}
+header{position:sticky;top:0;background:#1d1d1b;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:2}
+header b{flex:1;font-size:15px}
+.barra{height:4px;background:#444}.barra i{display:block;height:4px;background:#DD6D0E;transition:width .2s}
+main{max-width:1100px;margin:0 auto;padding:14px}
+h1{font-size:23px;margin:6px 0 6px}
+.q{margin:0 0 6px}.m{margin:0 0 12px;background:#fff3e6;border-left:4px solid #DD6D0E;padding:6px 10px;font-size:15px}
+.par{display:grid;gap:12px}
+@media(min-width:900px){.par{grid-template-columns:1fr 1fr}}
+figure{margin:0;background:#fff;border:1px solid #ddd;border-radius:8px;overflow:hidden}
+figcaption{font-weight:700;padding:6px 10px;font-size:14px;letter-spacing:.04em}
+.antes figcaption{background:#e5e5e5}.despues figcaption{background:#DD6D0E;color:#fff}
+figure img{display:block;width:100%;height:auto}
+.movil img{max-width:390px;margin:0 auto}
+.nada{padding:40px 14px;text-align:center;color:#777}
+.botones{position:sticky;bottom:0;background:#f6f4ef;padding:10px 0 14px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:8px;padding:13px 16px;cursor:pointer}
+.si{background:#1a7f37;color:#fff;flex:2}.no{background:#b42318;color:#fff;flex:1}.atras{background:#ddd}
+.tam{background:#444;color:#fff;padding:7px 10px;font-size:14px}
+ol{padding-left:22px}li.no{color:#b42318;font-weight:700}
+</style></head><body>
+<header><b id="cab">Margen: antes y después</b><button class="tam" id="tam">Ver en móvil</button></header>
+<div class="barra"><i id="pro"></i></div>
+<main id="m"></main>
+<script>
+const P=[{"t": "Entrar", "q": "Antes era la pantalla gris de doccano, en inglés. Ahora es la de Margen, con el diseño que elegiste.", "m": "Que se lea bien y que entiendas qué hay que poner.", "a": "i/01a.webp", "d": "i/01d.webp", "am": "i/01am.webp", "dm": "i/01dm.webp"}, {"t": "La primera página: tus proyectos", "q": "Antes, una tabla en inglés. Ahora te saluda, te dice por dónde ibas y te enseña los proyectos como tarjetas.", "m": "El botón negro «Seguir anotando»: te lleva justo donde lo dejaste.", "a": "i/02a.webp", "d": "i/02d.webp", "am": "i/02am.webp", "dm": "i/02dm.webp"}, {"t": "Crear un proyecto", "q": "Los tipos de proyecto están en castellano. Si pasas el ratón por encima, te explica qué es cada uno.", "m": "Que los nombres se entiendan sin saber inglés.", "a": "i/03a.webp", "d": "i/03d.webp", "am": "i/03am.webp", "dm": "i/03dm.webp"}, {"t": "Dentro de un proyecto: Inicio", "q": "Antes, un texto largo y un vídeo en inglés. Ahora, cuántos textos hay, cuánto falta, los primeros pasos y cómo va cada alumno.", "m": "Las cifras de arriba y la lista «Cómo va el equipo».", "a": "i/04a.webp", "d": "i/04d.webp", "am": "i/04am.webp", "dm": "i/04dm.webp"}, {"t": "El menú de la izquierda", "q": "Antes había dos menús (el de doccano y el nuestro). Ahora hay uno solo, agrupado: Trabajo, Análisis y Proyecto.", "m": "Que encuentres todo en un sitio.", "a": "i/05a.webp", "d": "i/05d.webp", "am": "i/05am.webp", "dm": "i/05dm.webp"}, {"t": "Textos", "q": "Cada texto con su estado («Sin terminar», «Sin empezar», «Terminado») y un botón para anotarlo.", "m": "La columna Estado.", "a": "i/06a.webp", "d": "i/06d.webp", "am": "i/06am.webp", "dm": null}, {"t": "Etiquetas", "q": "Las capas de etiquetas más limpias, con su color y su explicación al lado.", "m": "Que se vea qué etiqueta va dentro de cuál.", "a": "i/07a.webp", "d": "i/07d.webp", "am": "i/07am.webp", "dm": "i/07dm.webp"}, {"t": "Anotar (editor de doccano)", "q": "Una sola barra arriba, todo en castellano, y abajo avisa «Guardado» o «Sin conexión».", "m": "La barra de arriba y los colores bajo las palabras.", "a": "i/08a.webp", "d": "i/08d.webp", "am": "i/08am.webp", "dm": "i/08dm.webp"}, {"t": "Anotar (nuestro anotador)", "q": "El mismo anotador de siempre con la letra y los colores nuevos y el menú único.", "m": "Que las etiquetas sigan viéndose bien sobre el texto.", "a": "i/09a.webp", "d": "i/09d.webp", "am": "i/09am.webp", "dm": "i/09dm.webp"}, {"t": "Palabras analizadas", "q": "Mismo contenido, más aire y la letra nueva.", "m": "Que se lean las etiquetas pequeñas.", "a": "i/10a.webp", "d": "i/10d.webp", "am": "i/10am.webp", "dm": "i/10dm.webp"}, {"t": "Buscar", "q": "Mismo buscador, con el menú único y botones más claros.", "m": "Nada especial: que te resulte familiar.", "a": "i/11a.webp", "d": "i/11d.webp", "am": "i/11am.webp", "dm": "i/11dm.webp"}, {"t": "Estadística", "q": "Arriba, cuatro cifras grandes (terminado, marcas, etiquetas, personas). Al abrir ya enseña un resultado.", "m": "Las cuatro cifras de arriba.", "a": "i/12a.webp", "d": "i/12d.webp", "am": "i/12am.webp", "dm": "i/12dm.webp"}, {"t": "Léxico", "q": "Mismo contenido con el estilo nuevo.", "m": "Que se entienda la tabla.", "a": "i/13a.webp", "d": "i/13d.webp", "am": "i/13am.webp", "dm": "i/13dm.webp"}, {"t": "Acuerdo entre anotadores", "q": "Mismo contenido con el estilo nuevo.", "m": "Que se entienda.", "a": "i/14a.webp", "d": "i/14d.webp", "am": "i/14am.webp", "dm": "i/14dm.webp"}, {"t": "Datos", "q": "Mismo contenido con el estilo nuevo.", "m": "Que se entienda.", "a": "i/15a.webp", "d": "i/15d.webp", "am": "i/15am.webp", "dm": "i/15dm.webp"}, {"t": "Miembros", "q": "La página de doccano, ahora en castellano y con nuestro menú.", "m": "Que esté en castellano.", "a": "i/16a.webp", "d": "i/16d.webp", "am": "i/16am.webp", "dm": "i/16dm.webp"}, {"t": "Alumnos", "q": "Crear cuentas de alumnos. Ahora, si eliges un proyecto, se les reparten los textos solos.", "m": "El desplegable «Añadirlos a un proyecto».", "a": "i/17a.webp", "d": "i/17d.webp", "am": "i/17am.webp", "dm": null}, {"t": "Lo que ve una alumna: sus proyectos", "q": "La alumna ve sus proyectos como tarjetas, igual que tú, pero sin botones de profesor.", "m": "Que no vea nada que no deba tocar.", "a": "i/18a.webp", "d": "i/18d.webp", "am": "i/18am.webp", "dm": "i/18dm.webp"}, {"t": "Lo que ve una alumna: Inicio", "q": "Ve lo que le falta y un botón para seguir.", "m": "Que sepa qué tiene que hacer.", "a": "i/19a.webp", "d": "i/19d.webp", "am": "i/19am.webp", "dm": "i/19dm.webp"}, {"t": "Lo que ve una alumna: anotar", "q": "El anotador, con el mismo aspecto que el tuyo.", "m": "Que le resulte cómodo.", "a": "i/20a.webp", "d": "i/20d.webp", "am": "i/20am.webp", "dm": "i/20dm.webp"}, {"t": "NUEVO · Papelera de proyectos", "q": "Si borras un proyecto, va a la Papelera 30 días y lo puedes recuperar. Antes se borraba para siempre.", "m": "El aviso al borrar y la lista con «Recuperar».", "a": null, "d": "i/21d.webp", "am": null, "dm": null}, {"t": "NUEVO · Lista de la Papelera", "q": "Aquí salen los proyectos borrados, con el botón «Recuperar».", "m": "El botón «Recuperar».", "a": null, "d": "i/22d.webp", "am": null, "dm": "i/22dm.webp"}, {"t": "NUEVO · Hacer una copia", "q": "En el menú «…» de cada proyecto de texto hay «Hacer una copia».", "m": "El menú abierto en la primera tarjeta.", "a": null, "d": "i/23d.webp", "am": null, "dm": null}, {"t": "NUEVO · Borrar una capa siempre pregunta", "q": "Antes se borraba de golpe. Ahora pregunta y dice cuántas etiquetas se van.", "m": "El recuadro con «Borrar la capa» / «Cancelar».", "a": null, "d": "i/24d.webp", "am": null, "dm": null}, {"t": "NUEVO · La alumna ve la Guía", "q": "La alumna puede leer la Guía del proyecto (sin cambiarla).", "m": "Que esté la Guía en su menú.", "a": null, "d": "i/25d.webp", "am": null, "dm": null}, {"t": "NUEVO · La alumna ve los Comentarios", "q": "La alumna puede leer los comentarios (sin cambiarlos).", "m": "Que estén los Comentarios en su menú.", "a": null, "d": "i/26d.webp", "am": null, "dm": null}];
+let i=+(localStorage.vi||0), movil=matchMedia('(max-width:700px)').matches, r=JSON.parse(localStorage.vr||'{}');
+const $=s=>document.querySelector(s);
+function fig(cl,tit,src){return `<figure class="${cl}"><figcaption>${tit}</figcaption>${src?`<a href="${src}" target="_blank"><img src="${src}" alt="${tit}" loading="lazy"></a>`:'<div class="nada">No existía</div>'}</figure>`}
+function pinta(){
+  localStorage.vi=i; scrollTo(0,0);
+  $('#tam').textContent=movil?'Ver en ordenador':'Ver en móvil';
+  $('#pro').style.width=(100*i/P.length)+'%';
+  if(i>=P.length){
+    $('#cab').textContent='Resumen';
+    const noes=P.map((p,k)=>r[k]==='no'?k+1:0).filter(Boolean);
+    $('#m').innerHTML=`<h1>¡Terminado!</h1><p>${noes.length?'Dime estos números, son los que <b>no</b> te gustan: <b style="font-size:22px">'+noes.join(', ')+'</b>':'Te ha gustado todo. Dímelo y sigo.'}</p><ol>${P.map((p,k)=>`<li class="${r[k]==='no'?'no':''}">${p.t} — ${r[k]==='no'?'NO':r[k]==='si'?'sí':'sin mirar'}</li>`).join('')}</ol><div class="botones"><button class="atras" onclick="i=0;pinta()">Volver a empezar</button></div>`;
+    return;
+  }
+  const p=P[i], a=movil?(p.am||p.a):p.a, d=movil?(p.dm||p.d):p.d;
+  $('#cab').textContent=`Paso ${i+1} de ${P.length}`;
+  $('#m').innerHTML=`<h1>${i+1}. ${p.t}</h1><p class="q">${p.q}</p><p class="m"><b>Mira:</b> ${p.m}</p>
+  <div class="par ${movil?'movil':''}">${fig('antes','ANTES',a)}${fig('despues','AHORA',d)}</div>
+  <p style="font-size:13px;color:#777">Toca una imagen para verla en grande.</p>
+  <div class="botones">${i?'<button class="atras" onclick="i--;pinta()">←</button>':''}<button class="no" onclick="r[i]='no';sig()">No me gusta</button><button class="si" onclick="r[i]='si';sig()">Me gusta → siguiente</button></div>`;
+  if(P[i+1]) [P[i+1].a,P[i+1].d].forEach(s=>{if(s)new Image().src=s});
+}
+function sig(){localStorage.vr=JSON.stringify(r);i++;pinta()}
+$('#tam').onclick=()=>{movil=!movil;pinta()};
+pinta();
+</script></body></html>
