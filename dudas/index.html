@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margen: 4 dudas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f4ef;color:#1d1d1b}
+header{position:sticky;top:0;background:#1d1d1b;color:#fff;padding:12px 14px;font-weight:700;font-size:15px;z-index:2}
+main{max-width:1000px;margin:0 auto;padding:14px}h1{font-size:22px;margin:6px 0}
+.q{margin:0 0 12px}.par{display:grid;gap:12px}@media(min-width:800px){.par{grid-template-columns:1fr 1fr}}
+figure{margin:0;background:#fff;border:1px solid #ddd;border-radius:8px;overflow:hidden}
+figcaption{font-weight:700;padding:6px 10px;font-size:14px}.a figcaption{background:#e5e5e5}.b figcaption{background:#DD6D0E;color:#fff}
+.lienzo{padding:14px;font-family:Inter,system-ui,sans-serif;font-size:14px}
+.top{display:flex;gap:8px;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px;font-size:13px;color:#666}.top b{font-family:Georgia,serif;color:#1d1d1b;font-size:16px}
+.card{border:1px solid #e3e0d8;border-radius:6px;padding:8px 10px;margin:6px 0;background:#fff;position:relative}
+.card small{color:#888;display:block}.franja{height:4px;border-radius:2px;margin:-8px -10px 6px;background:linear-gradient(90deg,#2a5db0,#DD6D0E,#1a7f37)}
+.btn{display:inline-block;border:1px solid #ccc;border-radius:5px;padding:3px 9px;font-size:13px;background:#fafafa}.neg{background:#1d1d1b;color:#fff;border-color:#1d1d1b}
+.rojo{background:#fde8e6;border:1px solid #f1b0a8;color:#8a1c12;border-radius:6px;padding:8px 10px;margin:8px 0}
+.verde{background:#e6f4ea;border:1px solid #a8d5b4;color:#155d2a;border-radius:6px;padding:8px 10px;margin:8px 0}
+.menu{position:absolute;right:8px;top:30px;background:#fff;border:1px solid #ccc;border-radius:6px;box-shadow:0 4px 14px #0002;padding:4px 0;z-index:1;min-width:150px}
+.menu div{padding:4px 12px}.menu .x{color:#b42318}.menu .nuevo{background:#fff3e6;font-weight:700}
+.com{border-left:3px solid #ddd;padding:4px 8px;margin:6px 0}.com small{color:#888}.tachado{opacity:.35}
+.lado{display:grid;grid-template-columns:110px 1fr;gap:10px}.side div{padding:3px 0;color:#555}.side .on{font-weight:700;color:#1d1d1b}
+.nota{font-size:13px;color:#666;margin-top:8px}
+.botones{position:sticky;bottom:0;background:#f6f4ef;padding:10px 0 14px;display:flex;gap:10px}
+button{font:inherit;border:0;border-radius:8px;padding:13px 14px;cursor:pointer;flex:1}.ba{background:#555;color:#fff}.bb{background:#DD6D0E;color:#fff}.atras{background:#ddd;flex:0}
+</style></head><body><header id="cab"></header><main id="m"></main>
+<template id="t0">
+<h1>1. Una alumna con el máximo de proyectos (5) quiere recuperar uno de la Papelera</h1>
+<p class="q">¿La dejamos pasar a 6, o le pedimos que antes mande otro a la Papelera?</p>
+<div class="par"><figure class="a"><figcaption>ASÍ ESTÁ AHORA</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Proyectos › Papelera</div>
+<div class="card">Práctica 3 — análisis<small>Se borra del todo en 27 días</small><span class="btn neg">Recuperar</span></div>
+<div class="rojo">Ya tienes 5 proyectos, que es el máximo. Manda otro a la papelera para recuperar este.</div>
+<div class="nota">No vuelve. Sigue con 5.</div></div></figure>
+<figure class="b"><figcaption>ASÍ QUEDARÍA</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Proyectos › Papelera</div>
+<div class="card">Práctica 3 — análisis<small>Se borra del todo en 27 días</small><span class="btn neg">Recuperar</span></div>
+<div class="verde">«Práctica 3 — análisis» ha vuelto a tus proyectos.</div>
+<div class="nota">Vuelve. Ahora tiene 6 (uno más que el máximo).</div></div></figure></div>
+</template>
+<template id="t1">
+<h1>2. «Hacer una copia» de un proyecto de texto</h1>
+<p class="q">¿Lo ve solo el profesor, o también la alumna (en sus propios proyectos)?</p>
+<div class="par"><figure class="a"><figcaption>ASÍ ESTÁ AHORA · lo que ve la alumna</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Proyectos</div>
+<div class="card"><div class="franja"></div>Mi corpus de prensa<small>8 textos · 2 capas</small><span style="position:absolute;right:10px;top:8px">…</span>
+<div class="menu"><div>Ajustes</div><div class="x">Borrar el proyecto…</div></div></div>
+<div style="height:50px"></div><div class="nota">Solo el profesor tiene «Hacer una copia».</div></div></figure>
+<figure class="b"><figcaption>ASÍ QUEDARÍA · lo que ve la alumna</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Proyectos</div>
+<div class="card"><div class="franja"></div>Mi corpus de prensa<small>8 textos · 2 capas</small><span style="position:absolute;right:10px;top:8px">…</span>
+<div class="menu"><div>Ajustes</div><div class="nuevo">Hacer una copia</div><div class="x">Borrar el proyecto…</div></div></div>
+<div style="height:70px"></div><div class="nota">La copia cuenta para su máximo de 5 proyectos.</div></div></figure></div>
+</template>
+<template id="t2">
+<h1>3. Los comentarios que ve la alumna (Lucía)</h1>
+<p class="q">¿Ve los comentarios de todo el proyecto, o solo los de sus textos?</p>
+<div class="par"><figure class="a"><figcaption>ASÍ ESTÁ AHORA</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Prensa 2025 › Comentarios</div>
+<div class="com"><small>Profesor · en <u>tren.txt</u> (de Lucía)</small>Revisa la segunda frase.</div>
+<div class="com"><small>Iván · en <u>mercado.txt</u> (de Iván)</small>¿Esto es ironía?</div>
+<div class="com"><small>Profesor · en <u>mercado.txt</u> (de Iván)</small>Sí, márcalo como ironía.</div>
+<div class="nota">Lucía lee también lo de Iván.</div></div></figure>
+<figure class="b"><figcaption>ASÍ QUEDARÍA</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Prensa 2025 › Comentarios</div>
+<div class="com"><small>Profesor · en <u>tren.txt</u> (de Lucía)</small>Revisa la segunda frase.</div>
+<div class="com tachado"><small>Iván · en mercado.txt</small>(no lo ve)</div>
+<div class="com tachado"><small>Profesor · en mercado.txt</small>(no lo ve)</div>
+<div class="nota">Lucía solo lee lo de sus textos. Tú sigues viéndolo todo.</div></div></figure></div>
+</template>
+<template id="t3">
+<h1>4. Añadir a una alumna desde «Miembros» (la página de doccano)</h1>
+<p class="q">¿Le repartimos los textos solos, como ya pasa cuando la añades desde «Alumnos»?</p>
+<div class="par"><figure class="a"><figcaption>ASÍ ESTÁ AHORA</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Prensa 2025 › Textos — lo que ve Lucía</div>
+<div class="rojo">Aún no tienes textos. Pídeselos a tu profesor.</div>
+<div class="nota">Tienes que ir a Textos y pulsar «Asignar» tú.</div></div></figure>
+<figure class="b"><figcaption>ASÍ QUEDARÍA</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Prensa 2025 › Textos — lo que ve Lucía</div>
+<div class="card">tren.txt<small>Sin empezar</small><span class="btn neg">Anotar</span></div>
+<div class="card">mercado.txt<small>Sin empezar</small><span class="btn neg">Anotar</span></div>
+<div class="nota">Le llegan los textos solos, igual que desde «Alumnos».</div></div></figure></div>
+</template>
+<script>
+const N=4;let i=+(localStorage.di||0),r=JSON.parse(localStorage.dr||'{}');const $=s=>document.querySelector(s);
+function pinta(){localStorage.di=i;localStorage.dr=JSON.stringify(r);scrollTo(0,0);
+if(i>=N){$('#cab').textContent='Resumen';$('#m').innerHTML='<h1>¡Terminado!</h1><p>Mándame esto:</p><p style="font-size:22px;font-weight:700">'+[0,1,2,3].map(k=>(k+1)+' '+(r[k]||'?')).join(' · ')+'</p><div class="botones"><button class="atras" onclick="i=0;pinta()">Volver</button></div>';return}
+$('#cab').textContent='Duda '+(i+1)+' de '+N;$('#m').innerHTML=$('#t'+i).innerHTML+'<div class="botones">'+(i?'<button class="atras" onclick="i--;pinta()">←</button>':'')+'<button class="ba" onclick="r[i]=\'como está\';i++;pinta()">Como está</button><button class="bb" onclick="r[i]=\'cambiar\';i++;pinta()">Cambiarlo</button></div>'}
+pinta();
+</script></body></html>
