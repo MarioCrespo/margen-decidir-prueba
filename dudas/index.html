@@ -52,20 +52,23 @@ button{font:inherit;border:0;border-radius:8px;padding:13px 14px;cursor:pointer;
 <div style="height:70px"></div><div class="nota">La copia cuenta para su máximo de 5 proyectos.</div></div></figure></div>
 </template>
 <template id="t2">
-<h1>3. Los comentarios que ve la alumna (Lucía)</h1>
-<p class="q">¿Ve los comentarios de todo el proyecto, o solo los de sus textos?</p>
-<div class="par"><figure class="a"><figcaption>ASÍ ESTÁ AHORA</figcaption><div class="lienzo">
-<div class="top"><b>Margen</b> Prensa 2025 › Comentarios</div>
-<div class="com"><small>Profesor · en <u>tren.txt</u> (de Lucía)</small>Revisa la segunda frase.</div>
-<div class="com"><small>Iván · en <u>mercado.txt</u> (de Iván)</small>¿Esto es ironía?</div>
-<div class="com"><small>Profesor · en <u>mercado.txt</u> (de Iván)</small>Sí, márcalo como ironía.</div>
-<div class="nota">Lucía lee también lo de Iván.</div></div></figure>
-<figure class="b"><figcaption>ASÍ QUEDARÍA</figcaption><div class="lienzo">
-<div class="top"><b>Margen</b> Prensa 2025 › Comentarios</div>
-<div class="com"><small>Profesor · en <u>tren.txt</u> (de Lucía)</small>Revisa la segunda frase.</div>
-<div class="com tachado"><small>Iván · en mercado.txt</small>(no lo ve)</div>
-<div class="com tachado"><small>Profesor · en mercado.txt</small>(no lo ve)</div>
-<div class="nota">Lucía solo lee lo de sus textos. Tú sigues viéndolo todo.</div></div></figure></div>
+<h1>3. Los comentarios: quién ve cuáles</h1>
+<p class="q">Propuesta nueva: quien <b>dirige</b> el proyecto (tú, o una alumna líder) ve todos. Los demás alumnos, solo los de sus textos.</p>
+<div class="par"><figure class="a"><figcaption>ASÍ ESTÁ AHORA · todos ven todo</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Comentarios — lo que ve Iván (alumno)</div>
+<div class="com"><small>Profesor · en tren.txt (de Lucía)</small>Revisa la segunda frase.</div>
+<div class="com"><small>Iván · en mercado.txt (de Iván)</small>¿Esto es ironía?</div>
+<div class="nota">Iván lee también lo de Lucía.</div></div></figure>
+<figure class="b"><figcaption>ASÍ QUEDARÍA · Iván (alumno normal)</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Comentarios — lo que ve Iván</div>
+<div class="com tachado"><small>Profesor · en tren.txt (de Lucía)</small>(no lo ve)</div>
+<div class="com"><small>Iván · en mercado.txt (de Iván)</small>¿Esto es ironía?</div>
+<div class="nota">Solo lo de sus textos.</div></div></figure>
+<figure class="b"><figcaption>ASÍ QUEDARÍA · Lucía, líder del proyecto</figcaption><div class="lienzo">
+<div class="top"><b>Margen</b> Comentarios — lo que ve Lucía (dirige)</div>
+<div class="com"><small>Profesor · en tren.txt (de Lucía)</small>Revisa la segunda frase.</div>
+<div class="com"><small>Iván · en mercado.txt (de Iván)</small>¿Esto es ironía?</div>
+<div class="nota">Como dirige, lo ve todo. Igual que tú.</div></div></figure></div>
 </template>
 <template id="t3">
 <h1>4. Añadir a una alumna desde «Miembros» (la página de doccano)</h1>
@@ -81,8 +84,8 @@ button{font:inherit;border:0;border-radius:8px;padding:13px 14px;cursor:pointer;
 <div class="nota">Le llegan los textos solos, igual que desde «Alumnos».</div></div></figure></div>
 </template>
 <script>
-const N=4;let i=+(localStorage.di||0),r=JSON.parse(localStorage.dr||'{}');const $=s=>document.querySelector(s);
-function pinta(){localStorage.di=i;localStorage.dr=JSON.stringify(r);scrollTo(0,0);
+const N=4;let i=+(localStorage.di2||0),r=JSON.parse(localStorage.dr2||'{}');const $=s=>document.querySelector(s);
+function pinta(){localStorage.di2=i;localStorage.dr2=JSON.stringify(r);scrollTo(0,0);
 if(i>=N){$('#cab').textContent='Resumen';$('#m').innerHTML='<h1>¡Terminado!</h1><p>Mándame esto:</p><p style="font-size:22px;font-weight:700">'+[0,1,2,3].map(k=>(k+1)+' '+(r[k]||'?')).join(' · ')+'</p><div class="botones"><button class="atras" onclick="i=0;pinta()">Volver</button></div>';return}
 $('#cab').textContent='Duda '+(i+1)+' de '+N;$('#m').innerHTML=$('#t'+i).innerHTML+'<div class="botones">'+(i?'<button class="atras" onclick="i--;pinta()">←</button>':'')+'<button class="ba" onclick="r[i]=\'como está\';i++;pinta()">Como está</button><button class="bb" onclick="r[i]=\'cambiar\';i++;pinta()">Cambiarlo</button></div>'}
 pinta();
